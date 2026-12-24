@@ -22,7 +22,7 @@ class DBUpdater:
     The class responsible for handling session state, and sending SQL queries via SQLAlchemy
     """
 
-    def __init__(self, ip: str, username: str, password: str):
+    def __init__(self, ip: str, username: str, password: str) -> None:
         connection_string = f"postgresql+psycopg2://{username}:{password}@{ip}:5432/fia"
         engine = create_engine(connection_string, poolclass=NullPool)
         self.session_maker_func = sessionmaker(bind=engine)

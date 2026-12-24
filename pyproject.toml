@@ -15,7 +15,7 @@ dependencies = [
 formatting = [
     "toml==0.10.2",
     "ruff==0.4.8",
-    "mypy==1.10.0",
+    "ty==1.5.0",
     "pytest==9.0.3",
 ]
 
@@ -67,13 +67,25 @@ select = [
     "PL", "C", "E", "R", "W", # Pylint - does a lot
     "FLY",   # flynt - prefer f string over .format
     "PERF",  # Perflint - Flag performance antipatterns
+    "ANN",   # flake8-annotations - Enforce type annotations
     "RUF",   # Ruff specific rules
 ]
 ignore = [
     "S101",    # flake8-bandit - Use of assert (all over pytest tests)
     "ISC001",  # Conflicts with the formatter
     "COM812",  # Conflicts with the formatter
+    "ANN101",  # Missing type annotation for `self` in method (deprecated in newer ruff)
+    "ANN102",  # Missing type annotation for `cls` in classmethod (deprecated in newer ruff)
+    "ANN401",  # Allow explicit typing.Any (matches mypy --strict)
 ]
 
 [tool.ruff.lint.pylint]
 max-args = 10
+
+[tool.ty.rules]
+blanket-ignore-comment = "error"
+missing-type-argument = "error"
+unsound-return = "error"
+
+[tool.ty.analysis]
+strict-equality-semantics = true
